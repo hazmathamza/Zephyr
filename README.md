@@ -43,6 +43,17 @@
 Grab the latest `Zephyr-*-Setup.exe` from [Releases](https://github.com/hazmathamza/Zephyr/releases).
 Unsigned for now, so Windows SmartScreen will warn: **More info → Run anyway**.
 
+## Get a free Gemini API key
+
+Zephyr uses your own AI key. Gemini's free tier works well:
+
+1. Go to [Google AI Studio](https://aistudio.google.com/apikey) and sign in with Google.
+2. Click **Create API key** (create a new project if asked).
+3. Copy the key.
+4. Open Zephyr, choose **Gemini** in setup, and paste the key there.
+
+Keep the key private — never share it or commit it to GitHub. Free-tier limits apply; Zephyr's local commands (weather, calculator, toggles) don't use the key at all.
+
 ## Build from source
 
 ```powershell
