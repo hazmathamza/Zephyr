@@ -1442,7 +1442,6 @@ const permissionState = () =>
   );
 const login = new Login({ app });
 const updates = new Updates({
-  fork: true,
   tr,
   app,
   shell,
@@ -1559,7 +1558,6 @@ function change(name, value) {
     refreshSettings();
     return settings();
   }
-  if (name === "automaticUpdates") value = false;
   const next = setOption(config, name, value);
   if (["autoListen", "wake"].includes(name) && value && config.voice === false)
     throw Error("Turn on Voice first.");
@@ -1601,7 +1599,7 @@ function settings() {
   return {
     version: app.getVersion(),
     packaged: app.isPackaged,
-    automaticUpdates: false,
+    automaticUpdates: config.automaticUpdates,
     updatesItself: updates.installs(),
     updateProgress,
     provider: connection,
@@ -5115,8 +5113,7 @@ ipcMain.on("next", (event, act, updateRequest) => {
   if (waylandOnly) return;
   if (act === "asks:seen") return write({ ...config, asksLess: true });
   if (act === "daily:on") {
-    // Fork: stock update checks stay off even if an old offer is answered.
-    change("automaticUpdates", false);
+    change("automaticUpdates", true);
     return;
   }
   if (act === "daily:off") return void change("automaticUpdates", false);

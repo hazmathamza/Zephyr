@@ -187,7 +187,14 @@
       "perMachine": false,
       "packElevateHelper": false,
       "artifactName": "Zephyr-${version}-win-${arch}-Setup.exe"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "hazmathamza",
+        "repo": "Zephyr"
+      }
+    ]
   },
   "devDependencies": {
     "@electron/asar": "4.3.4",
