@@ -1,706 +1,671 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Opensky — The best open-source alternative to OpenAI Skydive</title>
-    <meta
-      name="description"
-      content="Control macOS, Windows and Linux by voice or text. Opensky is a free, open-source desktop AI agent. Use ChatGPT, Gemini Live or local models with Ollama."
-    />
-    <link rel="canonical" href="https://saadkamal.github.io/opensky/" />
-    <meta name="theme-color" content="#050a1c" />
-    <meta
-      property="og:title"
-      content="Opensky — The best open-source alternative to OpenAI Skydive"
-    />
-    <meta
-      property="og:description"
-      content="Open apps, click, scroll and type by voice or text on macOS, Windows and Linux. Choose ChatGPT or Gemini Live, or run offline with Ollama and Whisper."
-    />
-    <meta property="og:url" content="https://saadkamal.github.io/opensky/" />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://saadkamal.github.io/opensky/social.png"
-    />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
-    <meta
-      property="og:image:alt"
-      content="Opensky. Your computer, by voice. Open source. Use your ChatGPT plan, your own key or local AI."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:image"
-      content="https://saadkamal.github.io/opensky/social.png"
-    />
-    <link
-      rel="alternate"
-      type="text/plain"
-      href="llms.txt"
-      title="Opensky project guide"
-    />
-    <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="site.css" />
-    <script defer src="site.js"></script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@id": "https://saadkamal.github.io/opensky/#app",
-            "@type": "SoftwareApplication",
-            "name": "Opensky",
-            "url": "https://saadkamal.github.io/opensky/",
-            "description": "Opensky is a free, open-source alternative to OpenAI Skydive. Control apps by voice or text on macOS, Windows and Linux with a local or hosted AI model.",
-            "applicationCategory": "UtilitiesApplication",
-            "applicationSubCategory": "Desktop automation",
-            "softwareHelp": "https://github.com/saadkamal/opensky#quick-start",
-            "operatingSystem": ["macOS", "Windows", "Linux"],
-            "author": {
-              "@type": "Person",
-              "name": "Saad Kamal",
-              "url": "https://github.com/saadkamal"
-            },
-            "license": "https://github.com/saadkamal/opensky/blob/main/LICENSE",
-            "isAccessibleForFree": true,
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            },
-            "image": "https://saadkamal.github.io/opensky/social.png",
-            "video": {
-              "@type": "VideoObject",
-              "name": "Opensky demo · Shopping by voice on Linux",
-              "description": "Opensky finds a pink Instax Mini 13 on JB Hi-Fi, opens the reviews and adds the camera to the cart. Edited for time.",
-              "thumbnailUrl": "https://saadkamal.github.io/opensky/demo/shopping.jpg",
-              "contentUrl": "https://saadkamal.github.io/opensky/demo/shopping.mp4",
-              "uploadDate": "2026-12-15",
-              "duration": "PT33S",
-              "inLanguage": "en"
-            },
-            "screenshot": "https://saadkamal.github.io/opensky/screenshots/bar-reply.png",
-            "downloadUrl": "https://github.com/saadkamal/opensky/releases/latest",
-            "releaseNotes": "https://github.com/saadkamal/opensky/releases",
-            "featureList": [
-              "Open apps, click, type and scroll by voice or text",
-              "Built-in desktop commands without an account or API key",
-              "Speech and a private vision model that run on your own computer",
-              "ChatGPT sign-in through Codex",
-              "Live screen sharing with Gemini Live",
-              "On-screen pointers and local action review"
-            ]
-          },
-          {
-            "@type": "VideoObject",
-            "name": "Opensky on Linux · From 2048 to a new wallpaper",
-            "description": "A narrated Linux desktop recording of Opensky using Chromium, LibreOffice Writer, Excalidraw and the Webb gallery. Edited for time.",
-            "uploadDate": "2026-12-15",
-            "duration": "PT3M40S",
-            "thumbnailUrl": "https://saadkamal.github.io/opensky/demo/stargazing.jpg",
-            "contentUrl": "https://saadkamal.github.io/opensky/demo/stargazing.mp4"
-          },
-          {
-            "@type": "SoftwareSourceCode",
-            "name": "Opensky desktop app",
-            "codeRepository": "https://github.com/saadkamal/opensky",
-            "programmingLanguage": "JavaScript",
-            "runtimePlatform": "Electron",
-            "license": "https://github.com/saadkamal/opensky/blob/main/LICENSE",
-            "targetProduct": {
-              "@id": "https://saadkamal.github.io/opensky/#app"
-            }
-          }
-        ]
-      }
-    </script>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="altimeter" aria-hidden="true"></div>
-    <header class="hero">
-      <canvas class="sky" aria-hidden="true"></canvas>
-      <nav aria-label="Primary">
-        <a class="brand" href="./"
-          ><img width="32" height="32" src="icon.svg" alt="" />Opensky</a
-        >
-        <a class="wide" href="#demo">Videos</a>
-        <a class="wide" href="#latency">Speed</a>
-        <a class="wide" href="#questions">Questions</a>
-        <a class="wide" href="inside-opensky/">Blog</a>
-        <a href="https://github.com/saadkamal/opensky">GitHub</a>
-      </nav>
-      <div class="stage" aria-hidden="true">
-        <div class="bar" id="hero-bar">
-          <img src="icon.svg" width="30" height="30" alt="" />
-          <span class="words">What’s over budget this month?</span>
-          <canvas class="wave"></canvas>
-          <svg class="done" viewBox="0 0 24 24">
-            <path d="m7 12.500 3.500 3.500L17 9" />
-          </svg>
-        </div>
-      </div>
-      <div class="pitch">
-        <h1>Your computer, by voice</h1>
-        <p>
-          Say what you want, or type it. Opensky sees your screen and does the
-          clicking. It’s the open-source alternative to OpenAI Skydive, free for
-          Mac, Windows and Linux.
-        </p>
-        <div class="links">
-          <a class="button" id="get" href="#download">Download Opensky</a>
-          <a class="quiet" href="#demo">Watch a 33-second demo</a>
-        </div>
-        <p class="fits">Free and open source</p>
-      </div>
-    </header>
-
-    <main id="main">
-      <section id="try" class="wrap">
-        <h2>Ask about what’s on your screen</h2>
-        <p class="lead">
-          No buttons to learn. Opensky answers, shows you where, or does it for
-          you. Pick a request to see what happens.
-        </p>
-        <div class="demo">
-          <div class="asks" role="group" aria-label="Sample requests">
-            <button type="button" data-ask="answer" aria-pressed="true">
-              <b>“What’s over budget?”</b
-              ><span>It reads the sheet and answers.</span>
-            </button>
-            <button type="button" data-ask="show" aria-pressed="false">
-              <b>“Show me where”</b
-              ><span>It marks the spot on your screen.</span>
-            </button>
-            <button type="button" data-ask="send" aria-pressed="false">
-              <b>“Tell Sam we’re over”</b
-              ><span>It writes the message, then asks you first.</span>
-            </button>
-          </div>
-          <div class="desk">
-            <canvas class="sky" aria-hidden="true"></canvas>
-            <div class="bar" id="desk-bar">
-              <div class="top">
-                <img src="icon.svg" width="28" height="28" alt="" />
-                <span class="words" role="status">Ask a follow-up…</span>
-                <canvas class="wave" aria-hidden="true"></canvas>
-                <svg class="done" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m7 12.500 3.500 3.500L17 9" />
-                </svg>
-              </div>
-              <div class="sheet">
-                <div>
-                  <div class="answer">
-                    <p>You’re over in two places:</p>
-                    <ul>
-                      <li><b>Groceries</b> by 142</li>
-                      <li><b>Eating out</b> by 141</li>
-                    </ul>
-                    <p>The rest is on track.</p>
-                  </div>
-                  <div class="approve" hidden>
-                    <h3>Send this to Sam?</h3>
-                    <p>
-                      “We’re $205 over this month. Let’s cook at home this
-                      week?”
-                    </p>
-                    <div class="two">
-                      <button type="button" data-say="no">Don’t send</button>
-                      <button type="button" data-say="yes">Allow</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="window">
-              <div class="chrome" aria-hidden="true">
-                <i></i><i></i><i></i><span>Monthly budget</span>
-              </div>
-              <div class="cells">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">December</th>
-                      <th scope="col">Budget</th>
-                      <th scope="col">Spent</th>
-                      <th scope="col">Left</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Rent</th>
-                      <td>1,800</td>
-                      <td>1,800</td>
-                      <td>0</td>
-                    </tr>
-                    <tr class="over">
-                      <th scope="row">Groceries</th>
-                      <td>600</td>
-                      <td>742</td>
-                      <td>−142</td>
-                    </tr>
-                    <tr class="over">
-                      <th scope="row">Eating out</th>
-                      <td>250</td>
-                      <td>391</td>
-                      <td>−141</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Transport</th>
-                      <td>180</td>
-                      <td>164</td>
-                      <td>16</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Fun</th>
-                      <td>200</td>
-                      <td>138</td>
-                      <td>62</td>
-                    </tr>
-                    <tr class="total over">
-                      <th scope="row">Total</th>
-                      <td>3,030</td>
-                      <td>3,235</td>
-                      <td>−205</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <div class="mark" hidden><span>These two went over</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="note">
-          This is a drawing with sample data. It doesn’t use your microphone or
-          send anything.
-        </p>
-      </section>
-
-      <section id="demo" class="wrap">
-        <h2>Watch it work</h2>
-        <p class="lead">
-          Two real recordings on Linux. I made them before the new look, so the
-          bar is lighter and larger than it is today.
-        </p>
-        <article class="film">
-          <video
-            controls
-            playsinline
-            preload="none"
-            width="1440"
-            height="810"
-            poster="demo/shopping.jpg"
-            aria-label="Shopping by voice with Opensky on Linux"
-          >
-            <source src="demo/shopping.mp4" type="video/mp4" />
-            <track
-              kind="captions"
-              srclang="en"
-              label="English"
-              src="demo/shopping.vtt"
-              default
-            />
-            <a href="demo/shopping.mp4">Watch the demo as an MP4</a>
-          </video>
-          <div>
-            <h3>Shopping by voice</h3>
-            <p>
-              “Can you pull up the reviews?” I was looking at a pink Instax Mini
-              13 on JB Hi-Fi. Opensky found the single review and noticed it was
-              for the white camera. I asked it to add the pink one to my cart
-              and stopped before checkout.
-            </p>
-            <details>
-              <summary>How I recorded this</summary>
-              <p>
-                I used ChatGPT and GPT-6.3 Astra in Fast mode. The run took 73
-                seconds. I trimmed the pauses and added a generated voiceover
-                and music.
-                <a href="demo/shopping.mp4" download>Download the MP4</a>
-              </p>
-            </details>
-          </div>
-        </article>
-        <article class="film flip" id="stargazing">
-          <video
-            controls
-            playsinline
-            preload="none"
-            width="1440"
-            height="810"
-            poster="demo/stargazing.jpg"
-            aria-label="Opensky plays 2048, formats a document, arranges notes and changes the wallpaper on Linux"
-          >
-            <source src="demo/stargazing.mp4" type="video/mp4" />
-            <track
-              kind="captions"
-              srclang="en"
-              label="English"
-              src="demo/stargazing.vtt"
-              default
-            />
-            <a href="demo/stargazing.mp4">Watch the desktop demo as an MP4</a>
-          </video>
-          <div>
-            <h3>From 2048 to a new wallpaper</h3>
-            <p>
-              I play a few moves and hand over the game. Then I ask Opensky to
-              put the board beside a poem, plan a night under the stars and find
-              a new wallpaper.
-            </p>
-            <p class="chapters">
-              <a href="demo/stargazing.mp4#t=0">0:00 2048</a>
-              <a href="demo/stargazing.mp4#t=34">0:34 Writer</a>
-              <a href="demo/stargazing.mp4#t=89">1:29 Excalidraw</a>
-              <a href="demo/stargazing.mp4#t=149">2:29 Wallpaper</a>
-            </p>
-            <details id="recording">
-              <summary>How I recorded this</summary>
-              <p>
-                I used ChatGPT and GPT-6.3 Astra on an isolated Linux desktop. I
-                combined several takes, trimmed waits and added zooms, a crop
-                outline, an ElevenLabs voiceover and music. I specified the game
-                site in the recording preferences and named the Webb site in the
-                spoken request. The narration is edited. For response times, see
-                <a href="#latency">the measurements</a>.
-              </p>
-              <p>
-                <a href="demo/stargazing.mp4" download>Download the MP4</a> or
-                the
-                <a href="demo/stargazing.vtt" download>English captions</a>
-              </p>
-            </details>
-            <p class="credit">
-              Wallpaper and cover:
-              <a href="https://esawebb.org/images/weic2218a/"
-                >Pillars of Creation (MIRI Image)</a
-              >, NASA, ESA, CSA, STScI, J. DePasquale (STScI), A. Pagan (STScI).
-              Cropped to fit.
-              <a href="https://creativecommons.org/licenses/by/4.0/"
-                >CC BY 4.0</a
-              >.
-            </p>
-          </div>
-        </article>
-      </section>
-
-      <section id="ai" class="wrap">
-        <h2>Choose your AI</h2>
-        <p class="lead">
-          It reads your screen and works out the steps. Setup suggests one, and
-          you can switch any time.
-        </p>
-        <div class="choices">
-          <div class="choice best">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M4 6.500A2.500 2.500 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500z"
-              />
-              <path d="M8.500 10h7" />
-            </svg>
-            <em>Best for most people</em>
-            <h3>Use ChatGPT</h3>
-            <p>
-              Sign in with the account you have. Requests count toward your
-              plan, and there’s no key to find.
-            </p>
-          </div>
-          <div class="choice">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="11" rx="2" />
-              <path
-                d="M1.500 19.500h21M10 10.500v-1a2 2 0 0 1 4 0v1M9.500 10.500h5v3h-5z"
-              />
-            </svg>
-            <h3>Keep it on your computer</h3>
-            <p>
-              Private and free after one 1.9 GB download. Your screen and voice
-              stay with you. On Mac and Windows.
-            </p>
-          </div>
-          <div class="choice">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="8" cy="15" r="4.500" />
-              <path d="m11.500 11.500 8-8M16 7l3 3" />
-            </svg>
-            <h3>Use an API key</h3>
-            <p>
-              Paste a key from OpenAI, Google, OpenRouter, Vercel and others.
-              Opensky recognizes whose it is. You pay that company.
-            </p>
-          </div>
-          <div class="choice">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3.500" y="4" width="17" height="6.500" rx="2" />
-              <rect x="3.500" y="13.500" width="17" height="6.500" rx="2" />
-              <path d="M7 7.250h.01M7 16.750h.01M11 7.250h6M11 16.750h6" />
-            </svg>
-            <h3>Connect your own server</h3>
-            <p>
-              Ollama, LM Studio, vLLM, or anything else that’s OpenAI
-              compatible, at home or online.
-            </p>
-          </div>
-        </div>
-        <p class="note">
-          <a href="https://github.com/saadkamal/opensky/blob/main/docs/costs.md"
-            >What an hour costs with each one</a
-          >
-        </p>
-      </section>
-
-      <section id="control" class="wrap">
-        <h2>You stay in charge</h2>
-        <div class="charge">
-          <div class="shots">
-            <img
-              src="screenshots/settings-ask.png"
-              width="704"
-              height="532"
-              loading="lazy"
-              alt="Ask before: only when it matters, every click and keystroke, or never"
-            />
-            <img
-              src="screenshots/settings-voice.png"
-              width="704"
-              height="532"
-              loading="lazy"
-              alt="Voice settings, with speech turned into text on this Mac"
-            />
-          </div>
-          <dl>
-            <dt>It asks when a mistake would cost you</dt>
-            <dd>
-              Before it sends, buys, deletes, moves or records something, you
-              see exactly what it’s about to do. Press “Allow” or say it with
-              the number in the question.
-            </dd>
-            <dt>Stop is always there</dt>
-            <dd>
-              Say “Stop” or press it. On Mac and Windows, Opensky has its own
-              pointer, so you can keep using your mouse.
-            </dd>
-            <dt>You can see who hears you</dt>
-            <dd>
-              On Mac and Windows, speech becomes text on your computer by
-              default. A live conversation sends your microphone and main screen
-              to the AI you chose, even while you’re quiet. Settings always
-              shows which.
-            </dd>
-            <dt>The code is open</dt>
-            <dd>
-              Read it, change it or build it yourself under the MIT license.
-              <a
-                href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md"
-                >What leaves your computer</a
-              >
-            </dd>
-          </dl>
-        </div>
-      </section>
-
-      <section id="latency" class="wrap">
-        <h2>How fast is it?</h2>
-        <div class="speed">
-          <div>
-            <p class="figure">266 ms</p>
-            <p>
-              From the end of “scroll down” to the first changed pixels, in an
-              offscreen test window on my Mac. Whisper started during the pause.
-              ChatGPT was connected, and the scroll ran entirely on my computer.
-              <a
-                href="https://github.com/saadkamal/opensky/blob/main/docs/fast-voice.md"
-                >Try the test yourself</a
-              >
-            </p>
-          </div>
-          <figure>
-            <figcaption>
-              Live models: median time from the end of speech to the first
-              action request
-            </figcaption>
-            <div class="measure">
-              <span>Gemini 3.8 Live on OpenRouter</span><strong>1.16 s</strong>
-            </div>
-            <div class="track"><div style="width: 72.48%"></div></div>
-            <div class="measure">
-              <span>Gemini 4 Live on Google AI Studio</span
-              ><strong>1.31 s</strong>
-            </div>
-            <div class="track"><div style="width: 81.94%"></div></div>
-          </figure>
-        </div>
-        <details>
-          <summary>How I measured the live models</summary>
-          <p>
-            I asked Gemini Live to label the color of a simulated desktop.
-            Halfway through the voice clip, I switched the screen from blue to
-            red. I ran the test four times per model. All eight answers were
-            red.
-          </p>
-          <p>
-            These were real API calls with computer-generated speech. The clock
-            stopped when Opensky had a valid action ready, before any click or
-            keystroke. I timed setup separately: the median was 0.83 seconds on
-            Google and 3.47 seconds on OpenRouter.
-            <a href="https://openai.com/index/meet-skydive/"
-              >OpenAI’s Skydive test</a
-            >
-            measures the time from a change on screen to a click, so the results
-            aren’t directly comparable.
-          </p>
-          <p>
-            <a
-              href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md"
-              >See all eight runs</a
-            >, or read
-            <a href="inside-opensky/">Where the milliseconds go in Opensky</a>
-            for local speech and five vision models.
-          </p>
-        </details>
-      </section>
-
-      <section id="questions" class="wrap">
-        <h2>Before you download</h2>
-        <div class="faq">
-          <details open>
-            <summary>How does Opensky compare with OpenAI Skydive?</summary>
-            <p>
-              <a href="https://learn.chatgpt.com/docs/features/skydive"
-                >Skydive</a
-              >
-              runs inside ChatGPT on Mac. Opensky is an independent desktop app
-              for macOS, Windows and Linux. You can use your ChatGPT
-              subscription, choose another provider or run speech and vision on
-              your own computer. You can also read and fork the code under the
-              MIT license.
-              <a
-                href="https://github.com/saadkamal/opensky#opensky-vs-openai-skydive"
-                >Compare the two apps</a
-              >
-            </p>
-          </details>
-          <details>
-            <summary>Do I need an account or an API key?</summary>
-            <p>
-              No. Choose <strong>Decide later</strong> in setup, type
-              <code>label Hello</code> and press Enter. Opensky shows a label on
-              your screen. Try <code>open downloads</code> next. Both run on
-              your computer. For everything else, sign in with ChatGPT, keep it
-              on your computer or paste a key. Hosted APIs may charge for usage.
-              <a href="https://github.com/saadkamal/opensky#quick-start"
-                >Choose a connection</a
-              >
-            </p>
-          </details>
-          <details>
-            <summary>Can I use it offline?</summary>
-            <p>
-              Yes. On Mac and Windows, choose
-              <strong>Keep it on this Mac</strong> or
-              <strong>this PC</strong> during setup. After one 1.9 GB download,
-              you can disconnect from the internet and ask Opensky to point to a
-              button or explain a window. Speech is already included. On Linux,
-              you can connect a local server.
-              <a
-                href="https://github.com/saadkamal/opensky/blob/main/docs/local.md"
-                >Set up local voice control</a
-              >
-            </p>
-          </details>
-          <details>
-            <summary>Can it see my screen while it works?</summary>
-            <p>
-              Yes. With Gemini Live, Opensky streams your microphone and changes
-              on your primary screen, even while you’re quiet.
-              <a
-                href="https://aistudio.google.com/docs/live-api/capabilities#sending-video"
-                >Google accepts up to one video frame per second</a
-              >, so it can miss quick changes. Watch what Opensky does and use
-              <strong>Stop</strong> in the bar, menu bar or tray to end sharing.
-              <a
-                href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md"
-                >See what each provider receives</a
-              >
-            </p>
-          </details>
-          <details>
-            <summary>Will it run on my computer?</summary>
-            <p>
-              There are downloads for Apple silicon Macs, Windows x64 and Linux
-              x64. The Mac and Windows downloads are signed, and Apple notarized
-              the Mac app and disk image. Linux downloads support X11, and
-              Omarchy with Hyprland on one active display. For GNOME on Wayland,
-              <a
-                href="https://github.com/saadkamal/opensky/blob/main/docs/linux.md#gnome-on-wayland"
-                >build from source</a
-              >. The new look hasn’t been tested on many Windows and Linux
-              computers yet.
-            </p>
-          </details>
-          <details>
-            <summary>Does it speak my language?</summary>
-            <p>
-              The app is in English, Korean, Simplified Chinese and Traditional
-              Chinese. Its speech model understands many more, and there’s a
-              guide in
-              <a
-                href="https://github.com/saadkamal/opensky/blob/main/docs/languages/README.md"
-                >74 languages</a
-              >.
-            </p>
-          </details>
-        </div>
-      </section>
-    </main>
-
-    <section class="summit" aria-labelledby="download">
-      <div class="view" aria-hidden="true"><canvas class="sky"></canvas></div>
-      <div class="landing">
-        <h2 id="download">Download Opensky</h2>
-        <p>
-          Open it, say hello and follow along. Setup tries your microphone,
-          helps you choose an AI and lets you practice three requests.
-        </p>
-        <div class="downloads">
-          <a
-            data-os="mac"
-            href="https://github.com/saadkamal/opensky/releases/download/v0.9.22/Opensky-0.9.22-mac-arm64.dmg"
-            ><b>Mac</b><span>Apple silicon · Disk image</span></a
-          >
-          <a
-            data-os="win"
-            href="https://github.com/saadkamal/opensky/releases/download/v0.9.22/Opensky-0.9.22-win-x64-Setup.exe"
-            ><b>Windows</b><span>x64 · Setup</span></a
-          >
-          <a
-            data-os="linux"
-            href="https://github.com/saadkamal/opensky/releases/download/v0.9.22/Opensky-0.9.22-linux-x64.AppImage"
-            ><b>Linux</b><span>x64 · AppImage</span></a
-          >
-        </div>
-        <p class="also">
-          Version 0.9.22, free and open source.
-          <a href="https://github.com/saadkamal/opensky/releases/latest"
-            >What’s new and other files</a
-          >
-        </p>
-        <footer>
-          <a class="brand" href="./"
-            ><img src="icon.svg" width="26" height="26" alt="" />Opensky</a
-          >
-          <a href="https://github.com/saadkamal/opensky#quick-start"
-            >Quick start</a
-          >
-          <a href="https://github.com/saadkamal/opensky/discussions"
-            >Discussions</a
-          >
-          <a href="wallpapers/">Wallpapers</a>
-          <a href="https://github.com/saadkamal/opensky">GitHub</a>
-        </footer>
-      </div>
-    </section>
-  </body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Zephyr is an open-source Windows voice agent. Say it, and Zephyr sees your screen, plans, asks before acting, then drives your cursor and keyboard for you.">
+<link rel="icon" href="data:,"><title>Zephyr — Your computer, by voice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#040101;--panel:#0a0305;--panel2:#12060a;--ink:#f7f1f1;--muted:#b7a5a8;--faint:#7f6e72;--line:rgba(247,241,241,.13);--line2:rgba(247,241,241,.24);--red:#7a0a16;--bright:#ad1120;--deep:#38040a;--accent:#ad1120;--font:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--red);color:#fff}a{color:inherit}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--bright);outline-offset:3px}
+/* atmosphere + heavy grain */
+.atmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#100406 0%,var(--bg) 58%)}
+.pool{position:absolute;width:135vmax;height:30vmax;left:-32vmax;transform:rotate(-24deg);background:linear-gradient(90deg,transparent,rgba(66,5,11,.52) 30%,rgba(96,8,15,.44) 52%,rgba(34,2,5,.52) 76%,transparent);filter:blur(54px);opacity:.66;will-change:transform}
+.pool.p1{top:-18vmax}.pool.p2{top:54vh;opacity:.46}.pool.p3{top:118vh;opacity:.32}
+.vignette{position:absolute;inset:0;background:radial-gradient(90% 75% at 50% 45%,transparent 52%,rgba(0,0,0,.68) 100%)}
+.grain{position:fixed;inset:-80px;z-index:60;pointer-events:none;opacity:.98;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.95'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+.grain2{position:fixed;inset:-40px;z-index:61;pointer-events:none;opacity:.58;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.95'/%3E%3C/svg%3E");animation:grain 1.6s steps(3) infinite reverse}
+.grain3{position:fixed;inset:-120px;z-index:62;pointer-events:none;opacity:.34;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");animation:grain 2.2s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-26px,16px)}50%{transform:translate(18px,-20px)}75%{transform:translate(-14px,-10px)}100%{transform:translate(0,0)}}
+/* nav */
+.progress-line{position:fixed;top:0;left:0;height:2px;background:var(--bright);width:0;z-index:85}
+nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;gap:26px;padding:13px clamp(16px,4vw,44px);background:linear-gradient(180deg,rgba(7,3,4,.94),rgba(7,3,4,.6) 72%,transparent)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:.34em;font-size:15px}.brand svg{width:30px;height:24px}
+.nav-links{display:flex;gap:24px;margin-left:auto}.nav-links a{font-family:var(--mono);font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 2px}.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:15px;padding:13px 24px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);background:rgba(18,8,11,.78);transition:transform .25s,background .25s,border-color .25s;min-height:44px}
+.btn:hover{transform:translateY(-2px);border-color:rgba(247,241,241,.5)}.btn.solid{background:var(--red);border-color:var(--red);color:#fff}.btn.solid:hover{background:#5f0811}
+.btn.small{padding:9px 18px;font-size:13.5px;min-height:40px}.arr{font-family:var(--mono);font-size:13px}
+@media(max-width:860px){.nav-links{display:none}.brand{margin-right:auto}}
+/* story shell */
+.story{position:relative;z-index:1;height:1650vh}
+.stage{position:sticky;top:0;height:100dvh;overflow:hidden}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:88px clamp(16px,5vw,64px) 66px;opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity,filter}
+.scene.live{pointer-events:auto;visibility:visible}
+.caption{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--bright);text-align:center}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em}
+.scene-head{text-align:center;max-width:860px;margin-bottom:clamp(20px,3.6vh,38px)}
+.scene-head h2{font-size:clamp(32px,5vw,56px);margin-top:14px}.scene-head h2 em,.finale h2 em{font-style:normal;color:var(--bright)}
+.lede{color:var(--muted);font-size:clamp(15px,1.6vw,18px);max-width:60ch;margin:14px auto 0}
+.rail{position:absolute;right:clamp(10px,2.6vw,34px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;z-index:6}
+.rail button{width:38px;height:30px;background:none;border:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0}
+.rail .tick{display:block;width:15px;height:1px;background:var(--line2);transition:width .35s,background .35s}
+.rail button.on .tick{width:32px;background:var(--bright)}
+.rail .num{font-family:var(--mono);font-size:10px;color:var(--faint);opacity:0;transition:opacity .3s}.rail button.on .num{opacity:1;color:var(--muted)}
+.chapter-tag{position:absolute;left:clamp(16px,4vw,48px);bottom:30px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);z-index:6;transition:opacity .4s}
+.chapter-tag b{color:var(--bright);font-weight:600}
+@media(max-width:640px){.rail{display:none}.chapter-tag{bottom:18px;font-size:10px}.scene{padding-top:78px;padding-bottom:52px}}
+/* splash */
+.splash-z{width:min(350px,66vw);filter:drop-shadow(0 30px 60px rgba(0,0,0,.65))}
+.wordmark{display:flex;overflow:hidden;margin-top:26px;font-size:clamp(46px,9.5vw,100px);font-weight:800;letter-spacing:.22em;line-height:1;padding-left:.22em}
+.wordmark span{display:inline-block;transform:translateY(115%)}
+.splash-tag{margin-top:18px;font-size:clamp(19px,2.6vw,28px);font-weight:500;opacity:0}.splash-tag em{font-style:normal;color:var(--bright)}
+.splash-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px;opacity:0}
+.scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--faint);opacity:0}
+.scroll-cue .track{width:1px;height:44px;background:var(--line2);position:relative;overflow:hidden}
+.scroll-cue .track::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--bright);animation:cue 1.8s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes cue{to{top:110%}}
+.shard{position:absolute;background:linear-gradient(100deg,var(--bright),var(--deep));opacity:.5;pointer-events:none;will-change:transform}
+/* bar + wave */
+.bar{display:flex;align-items:center;gap:14px;width:min(720px,100%);padding:14px 18px;border-radius:999px;background:#10060a;border:1px solid var(--line2);box-shadow:0 34px 70px rgba(0,0,0,.68)}
+.bar>svg{width:26px;height:21px;flex:none}
+.bar .ask{flex:1;text-align:left;font-size:clamp(14px,1.9vw,17.5px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.4em}
+.caret{display:inline-block;width:2px;height:1em;background:var(--bright);vertical-align:-.14em;margin-left:2px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.icon-btn{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);background:#160a0f;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.icon-btn.mic{color:#fff;background:var(--red);border-color:var(--red)}
+.wave{display:flex;align-items:center;gap:4px;height:54px;margin-top:30px}
+.wave i{display:block;width:3px;height:44px;border-radius:2px;background:linear-gradient(180deg,var(--bright),var(--deep));transform:scaleY(.15)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.chip{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 15px;background:rgba(18,8,11,.65)}
+.chip b{color:var(--ink)}
+/* desktop windows */
+.desk{position:relative;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(150deg,#13070a,#080304 58%,#0d0407);box-shadow:0 44px 90px rgba(0,0,0,.72);overflow:hidden}
+.desk::before{content:"";position:absolute;width:120%;height:32%;left:-25%;top:6%;transform:rotate(-22deg);background:linear-gradient(90deg,transparent,rgba(80,7,13,.4),rgba(122,10,22,.24),transparent);filter:blur(26px)}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:38px;background:rgba(9,4,6,.94);border-top:1px solid var(--line);display:flex;align-items:center;gap:11px;padding:0 15px;z-index:7}
+.taskbar .dot{width:22px;height:22px;border-radius:6px;border:1px solid var(--line2);background:#160a0f;display:flex;align-items:center;justify-content:center}
+.taskbar .dot svg{width:14px;height:11px}.taskbar .clock{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.win{position:absolute;border:1px solid var(--line2);border-radius:10px;background:#0f0609;box-shadow:0 24px 50px rgba(0,0,0,.6);overflow:hidden;z-index:2}
+.win-bar{display:flex;align-items:center;gap:7px;padding:8px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden}
+.win-bar i{width:9px;height:9px;border-radius:50%;border:1px solid var(--line2);flex:none}.win-bar i:first-child{background:var(--red);border-color:var(--red)}
+.win-body{padding:13px 15px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-top:1px solid var(--line);font-size:13.5px}.set-row:first-child{border-top:0}
+.toggle{width:42px;height:23px;border-radius:999px;background:#200f14;border:1px solid var(--line2);position:relative;flex:none;transition:background .3s}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#cbb9bc;transition:left .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.toggle.on{background:var(--red);border-color:var(--red)}.toggle.on::after{left:21px;background:#fff}
+.slide{padding:6% 8%;display:flex;flex-direction:column;justify-content:center;gap:9px;height:calc(100% - 34px);background:linear-gradient(140deg,#18070c,#0a0406 72%)}
+.slide .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:var(--bright);text-transform:uppercase}
+.slide .t{font-size:clamp(18px,2.7vw,30px);font-weight:700;line-height:1.14}
+.slide .bar-line{height:5px;border-radius:3px;background:var(--red);width:32%}
+.slide .gl i{display:block;height:7px;border-radius:4px;background:rgba(247,241,241,.16);margin-top:7px}
+.file-row{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:7px;font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid transparent;white-space:nowrap;overflow:hidden}
+.file-row .fi{width:17px;height:20px;flex:none;border:1px solid var(--line2);border-radius:3px;position:relative;background:#160a0f}
+.file-row .fi::after{content:"";position:absolute;left:3px;right:3px;top:6px;height:2px;background:var(--bright);box-shadow:0 5px 0 rgba(247,241,241,.35)}
+.file-row.hot{border-color:rgba(173,17,32,.55);background:rgba(122,10,22,.09);color:var(--ink)}
+.file-row .tag{margin-left:auto;font-size:10px;color:var(--bright);letter-spacing:.08em}
+/* approval scene — aligned grid, detection boxes instead of scanline */
+.approve-grid{display:grid;grid-template-columns:1.38fr .82fr;gap:clamp(16px,2.6vw,30px);width:min(1040px,94vw);align-items:stretch}
+.approve-grid .desk{height:min(47dvh,460px)}
+.plan-card{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:22px 24px;box-shadow:0 34px 70px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.plan-card h3{font-size:19px}.plan-card .sub{color:var(--muted);font-size:13.5px;margin:6px 0 8px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);opacity:.3;transition:opacity .4s}
+.step .box{width:21px;height:21px;flex:none;border:1px solid var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;margin-top:1px;transition:background .3s,border-color .3s}
+.step.done{opacity:1}.step.done .box{background:var(--red);border-color:var(--red)}
+.step p{margin:0;font-size:14.5px}.step p span{display:block;color:var(--muted);font-size:12.5px}
+.approve-row{display:flex;gap:10px;margin-top:auto;padding-top:16px;align-items:center;flex-wrap:wrap}
+.approve-btn{padding:11px 24px;border-radius:999px;border:1px solid var(--red);background:var(--red);color:#fff;font-weight:600;font-size:14.5px;transition:transform .18s,background .25s,box-shadow .3s}
+.approve-btn.armed{box-shadow:0 0 0 5px rgba(173,17,32,.18),0 12px 30px rgba(122,10,22,.35)}
+.approve-btn.pressed{transform:scale(.92);background:#4d060e}
+.deny-btn{padding:11px 20px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);font-weight:600;font-size:14.5px}
+.approve-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;width:100%}
+.capture-bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.capture-bar b{color:var(--bright)}
+.detect{position:absolute;z-index:4;border:1.5px dashed rgba(173,17,32,.85);border-radius:12px;pointer-events:none;opacity:0}
+.detect .dlab{position:absolute;top:-11px;left:12px;background:#0b0406;padding:2px 9px;border:1px solid rgba(173,17,32,.6);border-radius:999px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#cf8590;white-space:nowrap}
+@media(max-width:780px){.approve-grid{grid-template-columns:1fr}.approve-grid .desk{display:none}.plan-card{max-height:56dvh}}
+/* ghost scene */
+.ghost-wrap{width:min(1020px,94vw)}
+.ghost-wrap .desk{height:min(50dvh,480px);width:100%}
+.ghost{position:absolute;z-index:9;width:26px;height:26px;pointer-events:none;will-change:left,top;filter:drop-shadow(0 4px 10px rgba(0,0,0,.75))}
+.trail{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.ripple{position:absolute;z-index:8;border:2px solid var(--bright);border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
+.act-row{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.act-caption{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);min-height:1.5em}
+.act-caption b{color:var(--bright)}
+.act-progress{flex:1;min-width:120px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.act-progress i{display:block;height:100%;width:0;background:var(--bright)}
+.stop-pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;color:var(--muted)}
+.stop-pill b{color:var(--ink)}
+@media(max-width:640px){.ghost-wrap .desk{height:52dvh}.win-settings{display:none}}
+</style></head><body>
+<div class="atmos" aria-hidden="true"><div class="pool p1" id="pool1"></div><div class="pool p2" id="pool2"></div><div class="pool p3" id="pool3"></div><div class="vignette"></div></div>
+<div class="grain" aria-hidden="true"></div><div class="grain2" aria-hidden="true"></div><div class="grain3" aria-hidden="true"></div>
+<div class="progress-line" id="progressLine" aria-hidden="true"></div>
+<nav aria-label="Main">
+<a class="brand" href="#top" data-jump="0" aria-label="Zephyr home"><svg viewBox="0 0 240 190" aria-hidden="true"><defs><linearGradient id="zg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ad1120"/><stop offset=".55" stop-color="#7a0a16"/><stop offset="1" stop-color="#38040a"/></linearGradient></defs><polygon points="92,0 240,0 168,80 20,80" fill="url(#zg1)"/><polygon points="72,110 220,110 148,190 0,190" fill="#4d060e"/></svg>ZEPHYR</a>
+<div class="nav-links">
+<a href="#how" data-jump="4">How it works</a><a href="#capabilities" data-jump="6">Capabilities</a><a href="#privacy" data-jump="8">Privacy</a><a href="#faq">FAQ</a>
+<a href="https://github.com/hazmathamza/Zephyr" target="_blank" rel="noopener">GitHub ↗</a></div>
+<a class="btn solid small" href="https://github.com/hazmathamza/Zephyr/releases/download/v0.1.0/Zephyr-0.1.0-win-x64-Setup.exe" download>Download for Windows</a>
+</nav>
+<div class="story" id="top"><div class="stage" id="stage">
+<!-- 0 SPLASH -->
+<div class="scene" id="scene0">
+<span class="shard" data-shard style="width:120px;height:16px;left:12%;top:22%"></span>
+<span class="shard" data-shard style="width:74px;height:10px;right:14%;top:30%"></span>
+<span class="shard" data-shard style="width:92px;height:12px;left:18%;bottom:24%"></span>
+<span class="shard" data-shard style="width:56px;height:8px;right:20%;bottom:30%"></span>
+<svg class="splash-z" viewBox="0 0 240 190" role="img" aria-label="Zephyr diagonal beam logo"><defs>
+<linearGradient id="zg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ad1120"/><stop offset=".55" stop-color="#7a0a16"/><stop offset="1" stop-color="#38040a"/></linearGradient>
+<linearGradient id="zg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f0811"/><stop offset="1" stop-color="#4d060e"/></linearGradient></defs>
+<polygon id="beamTop" points="92,0 240,0 168,80 20,80" fill="url(#zg2)"/><polygon id="beamBot" points="72,110 220,110 148,190 0,190" fill="url(#zg3)"/></svg>
+<div class="wordmark" aria-label="Zephyr"><span>Z</span><span>E</span><span>P</span><span>H</span><span>Y</span><span>R</span></div>
+<p class="splash-tag" id="splashTag">Your computer, <em>by voice.</em></p>
+<div class="splash-cta" id="splashCta">
+<a class="btn solid" href="https://github.com/hazmathamza/Zephyr/releases/download/v0.1.0/Zephyr-0.1.0-win-x64-Setup.exe" download>Download for Windows <span class="arr">↓</span></a>
+<a class="btn" href="https://github.com/hazmathamza/Zephyr" target="_blank" rel="noopener">View on GitHub <span class="arr">↗</span></a></div>
+<div class="scroll-cue" id="scrollCue"><span>Scroll — the whole story</span><span class="track"></span></div>
+</div>
+<!-- 1 SAY IT -->
+<div class="scene" id="scene1">
+<div class="scene-head"><div class="caption">01 — Say it</div><h2>One bar. <em>Every app on your PC.</em></h2>
+<p class="lede">Press <b>Ctrl + Space</b>, or say <b>“Hey Zephyr.”</b> Then ask for something your hands would normally do — across apps, files and settings at once.</p></div>
+<div class="bar" role="img" aria-label="Zephyr command bar">
+<svg viewBox="0 0 240 190" aria-hidden="true"><polygon points="92,0 240,0 168,80 20,80" fill="#7a0a16"/><polygon points="72,110 220,110 148,190 0,190" fill="#4d060e"/></svg>
+<div class="ask"><span id="typedText"></span><span class="caret"></span></div>
+<span class="icon-btn" aria-hidden="true">≡</span>
+<span class="icon-btn mic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></span></div>
+<div class="wave" id="wave" aria-hidden="true"></div>
+<div class="chips"><span class="chip"><b>Hey Zephyr</b> wake word — on-device</span><span class="chip"><b>Ctrl + Space</b> anywhere</span><span class="chip">Voice <b>or</b> type</span></div>
+</div>
+<!-- 2 APPROVE -->
+<div class="scene" id="scene2">
+<div class="scene-head" style="margin-bottom:clamp(16px,2.8vh,30px)"><div class="caption">02 — It sees. It plans. It asks.</div>
+<h2>Before it touches anything, <em>you approve it.</em></h2></div>
+<div class="approve-grid">
+<div class="desk" aria-hidden="true">
+<div class="capture-bar"><span><b>●</b> Screen captured</span><span id="detectCount">Reading windows…</span></div>
+<div class="win" style="left:5%;top:15%;width:55%;height:64%">
+<div class="win-bar"><i></i><i></i><i></i> Q3-Review.pptx — PowerPoint</div>
+<div class="slide"><span class="k">Quarterly review</span><span class="t">Growth, in<br>three charts.</span><span class="bar-line"></span><span class="gl"><i style="width:68%"></i><i style="width:48%"></i></span></div></div>
+<div class="win" style="right:5%;top:15%;width:31%">
+<div class="win-bar"><i></i><i></i><i></i> Settings</div>
+<div class="win-body" style="padding:6px 14px"><div class="set-row">Bluetooth <span class="toggle"></span></div><div class="set-row">Wi-Fi <span class="toggle on"></span></div><div class="set-row">Volume <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">72%</span></div></div></div>
+<div class="win" style="right:5%;bottom:14%;width:31%">
+<div class="win-bar"><i></i><i></i><i></i> Downloads</div>
+<div class="win-body" style="padding:8px"><div class="file-row"><span class="fi"></span>invoice (3).pdf</div><div class="file-row"><span class="fi"></span>IMG_2041.png</div></div></div>
+<div class="detect" id="detect1" style="left:3.4%;top:12.5%;width:58.2%;height:69%"><span class="dlab">PowerPoint · deck open</span></div>
+<div class="detect" id="detect2" style="right:3.4%;top:12.5%;width:34.2%;height:40.5%"><span class="dlab">Settings · Bluetooth off</span></div>
+<div class="detect" id="detect3" style="right:3.4%;bottom:11.5%;width:34.2%;height:30%"><span class="dlab">Downloads · 2 files</span></div>
+<div class="taskbar"><span class="dot"><svg viewBox="0 0 240 190"><polygon points="92,0 240,0 168,80 20,80" fill="#7a0a16"/><polygon points="72,110 220,110 148,190 0,190" fill="#4d060e"/></svg></span><span class="dot"></span><span class="dot"></span><span class="clock">9:41 PM</span></div>
+</div>
+<div class="plan-card">
+<h3>Zephyr's plan</h3><p class="sub">It read your screen first. Here's exactly what it wants to do — nothing has moved yet:</p>
+<div class="step" data-step><span class="box">✓</span><p>Turn Bluetooth on, volume to 40%<span>Settings → Bluetooth &amp; devices, then Sound</span></p></div>
+<div class="step" data-step><span class="box">✓</span><p>Rename “invoice (3).pdf” → “Invoice — Q3.pdf”<span>And file it in Documents / Invoices</span></p></div>
+<div class="step" data-step><span class="box">✓</span><p>Snap the deck to the left half<span>Notes stay visible on the right</span></p></div>
+<div class="approve-row"><span class="approve-btn" id="approveBtn" aria-hidden="true">Approve</span><span class="deny-btn" aria-hidden="true">Not now</span>
+<span class="approve-note">Nothing runs without this · Stop anytime mid-task</span></div>
+</div></div></div>
+<!-- 3 GHOST CURSOR -->
+<div class="scene" id="scene3">
+<div class="scene-head" style="margin-bottom:clamp(14px,2.6vh,28px)"><div class="caption">03 — Then it just… does it</div>
+<h2>Watch the <em>ghost cursor</em> work.</h2></div>
+<div class="ghost-wrap">
+<div class="desk" id="actDesk" aria-hidden="true">
+<div class="win" style="left:4%;top:7%;width:44%;height:56%">
+<div class="win-bar"><i></i><i></i><i></i> Downloads — File Explorer</div>
+<div class="win-body" style="padding:9px">
+<div class="file-row" id="fileA"><span class="fi"></span><span id="fileAName">invoice (3).pdf</span><span class="tag" id="fileATag"></span></div>
+<div class="file-row"><span class="fi"></span>IMG_2041.png</div>
+<div class="file-row"><span class="fi"></span>setup (1).exe</div>
+<div class="file-row"><span class="fi"></span>notes-final-v2.docx</div></div></div>
+<div class="win" id="actDeck" style="right:4%;top:7%;width:44%;height:56%">
+<div class="win-bar"><i></i><i></i><i></i> Q3-Review.pptx — PowerPoint</div>
+<div class="slide"><span class="k">Quarterly review</span><span class="t" id="slideTitle">Growth, in<br>three charts.</span><span class="bar-line"></span><span class="gl"><i style="width:70%"></i><i style="width:50%"></i></span></div></div>
+<div class="win win-settings" style="left:4%;bottom:13%;width:44%">
+<div class="win-bar"><i></i><i></i><i></i> Settings</div>
+<div class="win-body" style="padding:4px 14px"><div class="set-row">Bluetooth <span class="toggle" id="btToggle"></span></div><div class="set-row">Night light <span class="toggle" id="nlToggle"></span></div></div></div>
+<div class="win" style="right:4%;bottom:13%;width:44%">
+<div class="win-bar"><i></i><i></i><i></i> Zephyr</div>
+<div class="win-body" style="padding:10px 14px;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.8">
+<div id="log1">› plan approved</div><div id="log2">› working…</div><div id="log3" style="color:var(--bright)"></div></div></div>
+<svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<polyline points="12,86 30,22 68,34 42,72 70,76" fill="none" stroke="rgba(173,17,32,.28)" stroke-width="1.4" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><polyline id="trailLine" points="12,86 30,22 68,34 42,72 70,76" pathLength="100" fill="none" stroke="rgba(173,17,32,.75)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+<div class="ripple" id="ripple"></div>
+<svg class="ghost" id="ghost" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L16 21 L12.8 22.4 L9.4 14.8 L4 19 Z" fill="#fff" stroke="#7a0a16" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="taskbar"><span class="dot"><svg viewBox="0 0 240 190"><polygon points="92,0 240,0 168,80 20,80" fill="#7a0a16"/><polygon points="72,110 220,110 148,190 0,190" fill="#4d060e"/></svg></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="clock">9:41 PM</span></div>
+</div>
+<div class="act-row"><p class="act-caption" id="actCaption" style="margin:0">Zephyr is driving — <b>hands off the mouse</b></p>
+<div class="act-progress"><i id="actProg"></i></div><span class="stop-pill">Press <b>Esc</b> to stop it</span></div>
+</div></div>
+<style>
+/* how pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:min(1060px,94vw);position:relative}
+.pipe::before{content:"";position:absolute;left:6%;right:6%;top:26px;height:2px;background:var(--line)}
+.pipe-fill{position:absolute;left:6%;top:26px;height:2px;background:var(--bright);width:0;box-shadow:0 0 14px rgba(173,17,32,.7)}
+.node{position:relative;text-align:center;padding:0 6px;opacity:.35;transition:opacity .4s}
+.node .orb{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;color:var(--muted);transition:all .4s;position:relative;z-index:1}
+.node.on{opacity:1}.node.on .orb{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 0 7px rgba(173,17,32,.14),0 14px 34px rgba(122,10,22,.4);transform:scale(1.08)}
+.node h3{font-size:17px;margin-bottom:7px}.node p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.node code{font-family:var(--mono);font-size:.85em;background:#160a0f;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+.how-detail{margin-top:clamp(22px,4vh,40px);width:min(760px,94vw);border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:20px 24px;font-family:var(--mono);font-size:13.5px;line-height:1.8;color:var(--muted);text-align:left;min-height:96px}
+.how-detail b{color:var(--bright);font-weight:600}
+@media(max-width:780px){.pipe{grid-template-columns:repeat(2,1fr);gap:18px 10px}.pipe::before,.pipe-fill{display:none}.node p{display:none}.node:last-child{grid-column:span 2}.how-detail{min-height:84px}}
+/* try a prompt */
+.try-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(16px,2.6vw,30px);width:min(1040px,94vw);align-items:stretch}
+.try-grid .desk{height:min(44dvh,420px)}
+.try-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.try-side .bar{width:100%}
+.prompt-grid{display:flex;flex-wrap:wrap;gap:9px}
+.prompt-chip{border:1px solid var(--line2);background:#12070b;color:var(--ink);border-radius:999px;padding:10px 16px;font-size:13.5px;min-height:42px;transition:border-color .25s,background .25s,transform .25s;text-align:left}
+.prompt-chip:hover{border-color:var(--bright);transform:translateY(-2px)}
+.prompt-chip.active{background:var(--red);border-color:var(--red);color:#fff}
+.try-steps{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px;font-family:var(--mono);font-size:12.5px;line-height:2;color:var(--faint);min-height:118px}
+.try-steps .done{color:var(--muted)}.try-steps .done::before{content:"✓ ";color:var(--bright)}
+.try-steps .doing{color:var(--ink)}.try-steps .doing::before{content:"› ";color:var(--bright)}
+.try-cursor{position:absolute;z-index:9;width:22px;height:22px;transition:left .85s cubic-bezier(.3,.7,.2,1),top .85s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 4px 8px rgba(0,0,0,.7))}
+@media(max-width:780px){.try-grid{grid-template-columns:1fr}.try-grid .desk{display:none}}
+/* capabilities */
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(1080px,94vw)}
+.cap{border:1px solid var(--line);border-radius:14px;background:rgba(18,8,11,.82);padding:20px 22px;will-change:transform,opacity}
+.cap .cat{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--bright)}
+.cap h3{font-size:18px;margin:10px 0 7px}.cap p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.cap .say{margin-top:13px;font-family:var(--mono);font-size:12px;color:var(--ink);background:#12070b;border:1px solid var(--line);border-radius:8px;padding:8px 11px;line-height:1.55}
+.cap .say::before{content:"“";color:var(--bright)}.cap .say::after{content:"”";color:var(--bright)}
+@media(max-width:860px){.cap-grid{grid-template-columns:repeat(2,1fr)}.cap{padding:15px}.cap p{display:none}.cap h3{font-size:15.5px}}
+@media(max-width:520px){.cap .say{display:none}}
+/* personalization */
+.theme-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4.5vw,64px);align-items:center;width:min(1020px,94vw)}
+.theme-wrap h2{font-size:clamp(32px,4.6vw,52px);margin-top:14px}.theme-wrap h2 em{font-style:normal;color:var(--accent);transition:color .35s}
+.swatches{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px}
+.swatch{width:44px;height:44px;border-radius:50%;border:2px solid transparent;padding:3px;background:none;transition:transform .25s,border-color .25s}
+.swatch i{display:block;width:100%;height:100%;border-radius:50%}.swatch:hover{transform:translateY(-3px)}.swatch.active{border-color:var(--ink)}
+.theme-demo{border:1px solid var(--line2);border-radius:16px;background:var(--panel);padding:28px;box-shadow:0 36px 72px rgba(0,0,0,.55);position:relative;overflow:hidden}
+.theme-demo .bar{width:100%}.theme-demo .icon-btn.mic{background:var(--accent);border-color:var(--accent);transition:background .35s,border-color .35s}
+.theme-demo .wave{justify-content:center}.theme-demo .wave i{background:linear-gradient(180deg,var(--accent),transparent)}
+.theme-name{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:6px}
+.theme-ghost{position:absolute;right:34px;bottom:26px;width:24px;transition:filter .35s}
+@media(max-width:780px){.theme-wrap{grid-template-columns:1fr;gap:22px}.theme-demo{padding:20px}}
+/* privacy */
+.priv-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,2.6vw,32px);width:min(1060px,94vw);align-items:stretch}
+.priv-card{border:1px solid var(--line2);border-radius:16px;background:var(--panel);padding:24px 26px}
+.priv-card h3{font-size:21px;margin-bottom:12px}.priv-card p{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.priv-card ul{margin:0;padding:0;list-style:none}
+.priv-card li{padding:10px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;gap:11px}
+.priv-card li::before{content:"—";color:var(--bright);flex:none}.priv-card li b{color:var(--ink)}
+.priv-flow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:92px}
+.flow-line{width:100%;height:2px;background:var(--line2);position:relative}
+.flow-dot{position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--bright);box-shadow:0 0 12px rgba(173,17,32,.9)}
+.priv-flow span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:center;line-height:1.7}
+.priv-flow .no{color:var(--bright)}
+@media(max-width:780px){.priv-grid{grid-template-columns:1fr}.priv-flow{flex-direction:row;min-height:36px}.priv-card{padding:18px 20px}.priv-card li{font-size:13px;padding:7px 0}}
+/* install */
+.install-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(1060px,94vw)}
+.install-step{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:26px;will-change:transform,opacity}
+.install-step .n{font-family:var(--mono);color:var(--bright);font-size:13px;letter-spacing:.2em}
+.install-step h3{font-size:20px;margin:13px 0 8px}.install-step p{margin:0;color:var(--muted);font-size:14.5px}
+.install-foot{width:min(1060px,94vw);display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,44px);margin-top:22px;text-align:left}
+.install-foot h3{font-size:16px;margin-bottom:9px}.install-foot p,.install-foot li{color:var(--muted);font-size:13.5px}
+.install-foot ul{margin:0;padding-left:17px}.install-foot li{margin:5px 0}
+.clone-row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.clone-row code{flex:1;min-width:0;font-family:var(--mono);font-size:12.5px;background:#12070b;border:1px solid var(--line2);border-radius:10px;padding:12px 14px;word-break:break-all;line-height:1.6}
+.copy-btn{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:10px;padding:0 18px;font-weight:600;font-size:14px;min-height:44px}
+.copy-btn:hover{border-color:var(--bright)}
+@media(max-width:780px){.install-grid{grid-template-columns:1fr;gap:10px}.install-step{padding:17px 20px}.install-foot{grid-template-columns:1fr}.install-foot .req{display:none}}
+/* finale */
+.finale-z{width:min(190px,42vw);margin-bottom:26px}
+.finale h2{font-size:clamp(40px,7vw,84px);text-align:center}
+.finale .lede{text-align:center}
+.finale-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.finale-meta{margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:center;line-height:2}
+/* faq + footer after story */
+main{position:relative;z-index:1}
+section{padding:clamp(70px,10vh,120px) clamp(18px,5vw,64px);max-width:1040px;margin:0 auto;scroll-margin-top:64px}
+.sec-head{max-width:760px;margin-bottom:44px}.sec-head h2{font-size:clamp(32px,4.6vw,54px);margin-top:15px}.sec-head h2 em{font-style:normal;color:var(--bright)}
+.faq-item{border-top:1px solid var(--line)}.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;color:var(--ink);text-align:left;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 4px;font-size:clamp(17px,2.2vw,21px);font-weight:600;min-height:56px}
+.faq-q .plus{font-family:var(--mono);color:var(--bright);font-size:20px;flex:none;transition:transform .35s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1)}
+.faq-a p{margin:0;padding:0 4px 25px;color:var(--muted);max-width:72ch;font-size:15.5px}.faq-a a{color:var(--bright)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:42px clamp(18px,5vw,64px) 54px;display:flex;gap:26px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto}
+.foot-links a{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 2px}
+.foot-note{width:100%;color:var(--faint);font-size:13.5px;line-height:1.7}.foot-note a{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.grain2,.grain3,.scroll-cue .track::after,.caret{animation:none}*{transition-duration:.01ms!important}}
+</style>
+<!-- 4 HOW IT WORKS -->
+<div class="scene" id="scene4">
+<div class="scene-head"><div class="caption">04 — How it works</div>
+<h2>Not a chatbot in a tab. <em>An agent at your desk.</em></h2>
+<p class="lede">Zephyr works in the apps you already have open, with your real cursor and keyboard — the way a person sitting at your PC would.</p></div>
+<div class="pipe" id="pipe"><div class="pipe-fill" id="pipeFill"></div>
+<div class="node" data-node><div class="orb">01</div><h3>You ask</h3><p>“Hey Zephyr” wake word + Whisper, <b>on-device</b>. Or <code>Ctrl+Space</code>, or type.</p></div>
+<div class="node" data-node><div class="orb">02</div><h3>It looks</h3><p>Screenshots your screen and reads the windows, buttons and text actually there.</p></div>
+<div class="node" data-node><div class="orb">03</div><h3>It plans</h3><p>Your model — <b>your API key</b> — breaks it into concrete clicks and keystrokes.</p></div>
+<div class="node" data-node><div class="orb">04</div><h3>You approve</h3><p>The plan is shown first. Nothing runs until you say go. Stop it anytime.</p></div>
+<div class="node" data-node><div class="orb">05</div><h3>It acts, checks, repeats</h3><p>Ghost cursor clicks and types, re-reads the screen, adjusts — until it's actually done.</p></div>
+</div>
+<div class="how-detail" id="howDetail"></div>
+</div>
+<!-- 5 TRY A PROMPT -->
+<div class="scene" id="scene5">
+<div class="scene-head" style="margin-bottom:clamp(16px,2.8vh,30px)"><div class="caption">05 — Try saying</div>
+<h2>Tap a prompt. <em>Watch it work your PC.</em></h2></div>
+<div class="try-grid">
+<div class="desk" aria-hidden="true">
+<div class="win" style="left:5%;top:8%;width:56%;height:66%">
+<div class="win-bar"><i></i><i></i><i></i> <span id="tryWinTitle">Downloads — File Explorer</span></div>
+<div class="win-body" style="padding:9px" id="tryFiles">
+<div class="file-row hot"><span class="fi"></span><span data-tf>invoice (3).pdf</span></div>
+<div class="file-row"><span class="fi"></span><span data-tf>IMG_2041.png</span></div>
+<div class="file-row"><span class="fi"></span><span data-tf>setup (1).exe</span></div>
+<div class="file-row"><span class="fi"></span><span data-tf>q3 numbers.xlsx</span></div></div></div>
+<div class="win" style="right:5%;top:8%;width:31%">
+<div class="win-bar"><i></i><i></i><i></i> Settings</div>
+<div class="win-body" style="padding:6px 14px"><div class="set-row">Bluetooth <span class="toggle" id="tryBt"></span></div><div class="set-row">Wi-Fi <span class="toggle on"></span></div><div class="set-row">Volume <span style="font-family:var(--mono);font-size:12px" id="tryVol">72%</span></div></div></div>
+<svg class="try-cursor" id="tryCursor" style="left:12%;top:80%" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L16 21 L12.8 22.4 L9.4 14.8 L4 19 Z" fill="#fff" stroke="#7a0a16" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="taskbar"><span class="dot"><svg viewBox="0 0 240 190"><polygon points="92,0 240,0 168,80 20,80" fill="#7a0a16"/><polygon points="72,110 220,110 148,190 0,190" fill="#4d060e"/></svg></span><span class="dot"></span><span class="dot"></span><span class="clock">9:41 PM</span></div>
+</div>
+<div class="try-side">
+<div class="bar"><svg viewBox="0 0 240 190" aria-hidden="true"><polygon points="92,0 240,0 168,80 20,80" fill="#7a0a16"/><polygon points="72,110 220,110 148,190 0,190" fill="#4d060e"/></svg>
+<div class="ask"><span id="demoText">Ask Zephyr…</span><span class="caret"></span></div>
+<span class="icon-btn mic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></span></div>
+<div class="prompt-grid" id="promptGrid"></div>
+<div class="try-steps" id="trySteps" aria-live="polite">Pick a prompt — Zephyr shows its plan, then drives.</div>
+</div></div></div>
+<!-- 6 CAPABILITIES -->
+<div class="scene" id="scene6">
+<div class="scene-head" style="margin-bottom:clamp(16px,2.8vh,30px)"><div class="caption">06 — Capabilities</div>
+<h2>Everything your hands do, <em>minus the hands.</em></h2></div>
+<div class="cap-grid" id="capGrid">
+<article class="cap"><div class="cat">Control</div><h3>Drive any app</h3><p>Opens programs, clicks menus, fills forms, types — even in software with no API or plugin.</p><div class="say">Open Spotify, play my focus playlist, then minimize it</div></article>
+<article class="cap"><div class="cat">Files</div><h3>Clean &amp; file</h3><p>Renames, sorts and moves files across folders; finds the document you edited yesterday.</p><div class="say">Rename my Downloads properly and file the PDFs</div></article>
+<article class="cap"><div class="cat">Create</div><h3>Decks, sheets, docs</h3><p>Builds presentations slide by slide, tables with formulas, drafts in the app you're in.</p><div class="say">Turn this sheet into a 6-slide deck for Friday</div></article>
+<article class="cap"><div class="cat">System</div><h3>Toggles &amp; settings</h3><p>Bluetooth, Wi-Fi, volume, brightness, night light, focus — flipped by voice.</p><div class="say">Bluetooth on, volume 40%, night light on</div></article>
+<article class="cap"><div class="cat">Control</div><h3>Window wrangling</h3><p>Snaps, stacks and arranges windows so the workspace is laid out before you sit down.</p><div class="say">Notes left, browser right, terminal below</div></article>
+<article class="cap"><div class="cat">Clipboard</div><h3>Clipboard history</h3><p>Everything you've copied, searchable from the bar — paste it into the app in front of you.</p><div class="say">Paste the address I copied earlier into this form</div></article>
+<article class="cap"><div class="cat">Personal</div><h3>Calendar &amp; email</h3><p>Google connected read-only: what's on, what's unread, when you're free. Reads, never writes.</p><div class="say">What's tomorrow, and anything urgent unread?</div></article>
+<article class="cap"><div class="cat">Personal</div><h3>Memory &amp; reminders</h3><p>Preferences persist between sessions, so “the usual” actually means something.</p><div class="say">Remember: reports always go in Drive / Q3</div></article>
+<article class="cap"><div class="cat">Read</div><h3>Read your screen</h3><p>Summarizes the error, article or wall of text in front of you — then acts on it if you ask.</p><div class="say">What does this error mean? Fix it if you can</div></article>
+</div></div>
+<!-- 7 PERSONALIZATION -->
+<div class="scene" id="scene7">
+<div class="theme-wrap">
+<div><div class="caption" style="text-align:left">07 — Make it yours</div>
+<h2>Crimson by default.<br><em>ROYGBIV if you insist.</em></h2>
+<p class="lede" style="margin-left:0">The accent runs through the bar, the waveform and the ghost cursor. Pick a color — Zephyr wears it everywhere. Go on, try them. Train the wake word to your voice while you're at it.</p>
+<div class="swatches" id="swatches" role="group" aria-label="Accent color"></div></div>
+<div class="theme-demo">
+<div class="bar"><svg viewBox="0 0 240 190" aria-hidden="true"><polygon points="92,0 240,0 168,80 20,80" fill="#7a0a16"/><polygon points="72,110 220,110 148,190 0,190" fill="#4d060e"/></svg>
+<div class="ask">Hey Zephyr, set up my workspace…</div>
+<span class="icon-btn" aria-hidden="true">≡</span>
+<span class="icon-btn mic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></span></div>
+<div class="wave" id="themeWave" aria-hidden="true"></div>
+<div class="theme-name" id="themeName">Accent — Crimson</div>
+<svg class="theme-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 L20 12 L12.5 13.5 L16 21 L12.8 22.4 L9.4 14.8 L4 19 Z" fill="#fff" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div></div></div>
+<!-- 8 PRIVACY -->
+<div class="scene" id="scene8">
+<div class="scene-head" style="margin-bottom:clamp(16px,2.8vh,30px)"><div class="caption">08 — Privacy &amp; your key</div>
+<h2>Your screen. Your key. <em>Your call.</em></h2>
+<p class="lede">Open source, runs on your machine. No Zephyr account, no Zephyr cloud, no telemetry phoning home.</p></div>
+<div class="priv-grid">
+<div class="priv-card"><h3>Stays on your PC</h3><ul>
+<li><span><b>Wake word &amp; Whisper transcription</b> — idle listening never leaves the device.</span></li>
+<li><span><b>Memory &amp; clipboard history</b> — local, under your control, deletable anytime.</span></li>
+<li><span><b>Your API key</b> — stored locally, sent only to the provider you chose.</span></li>
+<li><span><b>No telemetry</b> — read the source and check.</span></li></ul></div>
+<div class="priv-flow" aria-hidden="true"><span class="no">No Zephyr<br>server</span><div class="flow-line"><span class="flow-dot" id="flowDot"></span></div><span>Your PC →<br>your provider</span></div>
+<div class="priv-card"><h3>What your provider sees</h3>
+<p>To plan, Zephyr sends your request + a screenshot straight from your PC to the model behind <b style="color:var(--ink)">your own API key</b> — Gemini or another supported provider, under their terms, billed to your key.</p>
+<p>You pick the brain and the price: fast free-tier model for toggles, frontier model for multi-step work. Every plan still needs your approval before the cursor moves.</p>
+<p style="margin:0"><a href="https://github.com/hazmathamza/Zephyr" target="_blank" rel="noopener" style="color:var(--bright);text-decoration:none;font-weight:600">Audit the code on GitHub ↗</a></p></div>
+</div></div>
+<!-- 9 INSTALL -->
+<div class="scene" id="scene9">
+<div class="scene-head" style="margin-bottom:clamp(16px,2.8vh,30px)"><div class="caption">09 — Get Zephyr</div>
+<h2>Installed in <em>about a minute.</em></h2></div>
+<div class="install-grid" id="installGrid">
+<div class="install-step"><div class="n">01</div><h3>Download the installer</h3><p>One click, straight to <b style="color:var(--ink)">Zephyr-0.1.0-win-x64-Setup.exe</b> — no release page in between. Free under MIT.</p>
+<p style="margin-top:15px"><a class="btn solid small" href="https://github.com/hazmathamza/Zephyr/releases/download/v0.1.0/Zephyr-0.1.0-win-x64-Setup.exe" download>Download for Windows ↓</a></p></div>
+<div class="install-step"><div class="n">02</div><h3>Add your AI key</h3><p>Paste a Gemini (or other supported) API key on first launch. Stored locally, sent only to that provider.</p></div>
+<div class="install-step"><div class="n">03</div><h3>Say “Hey Zephyr”</h3><p>Train the wake word to your voice, ask for something small, watch the ghost cursor go.</p></div>
+</div>
+<div class="install-foot">
+<div class="req"><h3>Requirements</h3><ul><li>Windows 10 / 11, 64-bit</li><li>Microphone for voice (text works without)</li><li>Internet for your AI provider + your own API key</li></ul>
+<div class="clone-row"><code id="cloneCmd">git clone https://github.com/hazmathamza/Zephyr.git</code><button class="copy-btn" id="copyBtn" type="button">Copy</button></div></div>
+<div><h3>“Windows protected your PC”?</h3><p>The installer isn't code-signed yet, so SmartScreen may flag it: <b style="color:var(--ink)">More info → Run anyway</b>. Rather not take anyone's word? Build from source — Zephyr is a fork of <b style="color:var(--ink)">Opensky</b> by Saad Kamal, kept MIT-licensed.</p></div>
+</div></div>
+<!-- 10 FINALE -->
+<div class="scene finale" id="scene10">
+<svg class="finale-z" id="finaleZ" viewBox="0 0 240 190" aria-hidden="true"><polygon points="92,0 240,0 168,80 20,80" fill="url(#zg2)"/><polygon points="72,110 220,110 148,190 0,190" fill="url(#zg3)"/></svg>
+<div class="caption" style="margin-bottom:18px">10 — That's Zephyr</div>
+<h2>Stop clicking.<br><em>Start asking.</em></h2>
+<p class="lede">Free and open source. Bring your own AI key, keep your data yours, and let the cursor do the travelling.</p>
+<div class="finale-cta">
+<a class="btn solid" href="https://github.com/hazmathamza/Zephyr/releases/download/v0.1.0/Zephyr-0.1.0-win-x64-Setup.exe" download>Download for Windows <span class="arr">↓</span></a>
+<a class="btn" href="https://github.com/hazmathamza/Zephyr" target="_blank" rel="noopener">Star it on GitHub <span class="arr">↗</span></a></div>
+<div class="finale-meta">v0.1.0 · Windows 10 / 11 · MIT License<br>FAQ just below ↓</div>
+</div>
+<div class="rail" id="rail" aria-label="Story chapters"></div>
+<div class="chapter-tag" id="chapterTag"><b>00</b> — Zephyr</div>
+</div></div>
+<main><section id="faq">
+<div class="sec-head"><div class="caption" style="text-align:left">FAQ</div><h2>Fair questions, <em>straight answers.</em></h2></div>
+<div id="faqList">
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is Zephyr free?<span class="plus">+</span></button><div class="faq-a"><p>The app is free and open source (MIT). You bring your own AI API key, so any usage cost is whatever your provider charges — many people run everyday tasks on a free-tier Gemini key.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is it always listening to me?<span class="plus">+</span></button><div class="faq-a"><p>The “Hey Zephyr” wake word is detected locally and Whisper transcription runs on-device. Audio only becomes a request after the wake word or Ctrl + Space — and you can turn the wake word off and use the hotkey or typing.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">What does it send to the AI model?<span class="plus">+</span></button><div class="faq-a"><p>Your request plus a screenshot, so the model can see what it's working with. That goes directly from your PC to the provider behind your own key — no Zephyr server, no telemetry. If a screen is sensitive, don't ask Zephyr to act on it.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Can it do something I didn't want?<span class="plus">+</span></button><div class="faq-a"><p>It shows its plan and waits for approval, and you can stop it mid-task. Sending, deleting and other irreversible actions always ask first. It can still misread a screen — which is exactly why the approval step exists.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Which AI models work with it?<span class="plus">+</span></button><div class="faq-a"><p>Gemini is the smoothest path today; other vision-capable providers are supported — the model must read screenshots to plan. Swap keys anytime.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Does it work on Mac or Linux?<span class="plus">+</span></button><div class="faq-a"><p>Not yet — Windows 10/11 (64-bit) only. It's open source, so ports are possible; watch the <a href="https://github.com/hazmathamza/Zephyr" target="_blank" rel="noopener">GitHub repo</a>.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Why does SmartScreen warn me?<span class="plus">+</span></button><div class="faq-a"><p>The installer isn't code-signed yet. Choose “More info → Run anyway”, or clone the repo and build from source.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Where did Zephyr come from?<span class="plus">+</span></button><div class="faq-a"><p>A fork of Opensky by Saad Kamal, reworked with its own identity, wake word, memory and theming — kept MIT-licensed.</p></div></div>
+</div></section></main>
+<footer>
+<a class="brand" href="#top" data-jump="0" style="font-size:13px"><svg viewBox="0 0 240 190" aria-hidden="true"><polygon points="92,0 240,0 168,80 20,80" fill="#7a0a16"/><polygon points="72,110 220,110 148,190 0,190" fill="#4d060e"/></svg>ZEPHYR</a>
+<div class="foot-links"><a href="#how" data-jump="4">How it works</a><a href="#capabilities" data-jump="6">Capabilities</a><a href="#privacy" data-jump="8">Privacy</a><a href="#install" data-jump="9">Install</a><a href="#faq">FAQ</a><a href="https://github.com/hazmathamza/Zephyr" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/hazmathamza/Zephyr/releases/download/v0.1.0/Zephyr-0.1.0-win-x64-Setup.exe" download>Download ↓</a></div>
+<p class="foot-note">Zephyr is an open-source Windows voice agent by Hamza, forked from <b style="color:var(--muted)">Opensky</b> by Saad Kamal, MIT License. Source, issues and releases: <a href="https://github.com/hazmathamza/Zephyr" target="_blank" rel="noopener">github.com/hazmathamza/Zephyr</a>. Bring your own AI key — your screen, your data, your call.</p>
+</footer>
+<noscript><style>.story{height:auto}.stage{position:static;height:auto;overflow:visible}.scene{position:relative;opacity:1!important;visibility:visible!important;pointer-events:auto;min-height:80dvh}.wordmark span{transform:none}.splash-tag,.splash-cta{opacity:1}.faq-a{max-height:none}.rail,.scroll-cue,.chapter-tag{display:none}.cap,.install-step,.node{opacity:1!important}</style></noscript>
+<script>
+(function(){"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+function seg(p,a,b){return clamp((p-a)/(b-a),0,1);}
+function ease(t){return 1-Math.pow(1-t,3);}
+function easeIO(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function lerp(a,b,t){return a+(b-a)*t;}
+function $(id){return document.getElementById(id);}
+var N=11,W=1/N;
+var chapters=[["00","Zephyr"],["01","Say it"],["02","Sees · plans · asks"],["03","Ghost cursor"],["04","How it works"],["05","Try saying"],["06","Capabilities"],["07","Make it yours"],["08","Privacy"],["09","Install"],["10","That's Zephyr"]];
+var story=document.querySelector(".story");
+function jumpTo(i){var total=story.offsetHeight-window.innerHeight;window.scrollTo({top:story.offsetTop+total*((i+0.48)*W),behavior:reduced?"auto":"smooth"});}
+var rail=$("rail"),railBtns=[];
+chapters.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Chapter "+c[0]+": "+c[1]);
+b.innerHTML='<span class="num">'+c[0]+'</span><span class="tick"></span>';b.addEventListener("click",function(){jumpTo(i);});rail.appendChild(b);railBtns.push(b);});
+document.querySelectorAll("[data-jump]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();jumpTo(parseInt(a.getAttribute("data-jump"),10));});});
+function buildWave(el,n){var bars=[];for(var i=0;i<n;i++){var b=document.createElement("i");el.appendChild(b);bars.push(b);}return bars;}
+var waveBars=buildWave($("wave"),44),themeBars=buildWave($("themeWave"),38);
+var scenes=[];for(var s=0;s<N;s++)scenes.push($("scene"+s));
+var letters=[].slice.call(document.querySelectorAll(".wordmark span"));
+var shards=[].slice.call(document.querySelectorAll("[data-shard]"));
+var steps=[].slice.call(document.querySelectorAll("[data-step]"));
+var nodes=[].slice.call(document.querySelectorAll("[data-node]"));
+var caps=[].slice.call(document.querySelectorAll(".cap"));
+var installSteps=[].slice.call(document.querySelectorAll(".install-step"));
+var PROMPT="Clean my Downloads, rename the invoices, Bluetooth on, snap my deck left";
+var howTexts=[
+"<b>› listening locally</b> — wake word + Whisper on your PC. Nothing streams while it waits for its name.",
+"<b>› screenshot captured</b> — PowerPoint, Settings, Downloads detected. If you can see it, Zephyr can work with it.",
+"<b>› planning with your model</b> — request + screenshot go to your provider, under your key. Steps come back as clicks & keystrokes.",
+"<b>› waiting for you</b> — the plan is on screen. Approve, edit your ask, or walk away. Nothing has moved.",
+"<b>› acting + verifying</b> — ghost cursor clicks, types, drags; after each step it re-reads the screen and adjusts until done."];
+var ghostPath=[[0,12,86],[.16,30,22],[.25,30,22],[.42,68,34],[.52,68,34],[.66,42,72],[.76,42,72],[.9,70,76],[1,70,76]];
+var clicks=[.205,.47,.71,.95];
+function cursorAt(t){for(var i=0;i<ghostPath.length-1;i++){var A=ghostPath[i],B=ghostPath[i+1];
+if(t>=A[0]&&t<=B[0]){var k=easeIO(seg(t,A[0],B[0]));return[lerp(A[1],B[1],k),lerp(A[2],B[2],k)];}}return[74,76];}
+var captions=[[0,'Zephyr is driving — <b>hands off the mouse</b>'],[.13,'Renaming <b>invoice (3).pdf → Invoice — Q3.pdf</b>'],[.38,'Typing in PowerPoint — <b>title updated</b>'],[.62,'Click — <b>Bluetooth on</b>'],[.86,'Filed, snapped, toggled. <b>Done.</b> Anything else?']];
+var introStart=performance.now(),curP=0,targetP=0,lastChapter=-1,lastTyped=-1,lastCap="",lastHow=-1;
+function frame(el,i,p){
+var enter=i===0?1:ease(seg(p,i*W-0.02,i*W+0.014));
+var exit=i===N-1?0:ease(seg(p,(i+1)*W-0.02,(i+1)*W+0.014));
+var op=enter*(1-exit);
+el.style.opacity=op.toFixed(3);el.style.visibility=op>0.015?"visible":"hidden";
+el.style.transform="translateY("+((1-enter)*64-exit*64).toFixed(1)+"px) scale("+(0.968+0.032*enter-0.026*exit).toFixed(4)+")";
+el.style.filter="blur("+((1-enter)*7+exit*7).toFixed(1)+"px)";
+var live=op>0.6;
+if(el._live!==live){el._live=live;el.classList.toggle("live",live);el.inert=!live;el.setAttribute("aria-hidden",live?"false":"true");}
+return op;}
+function local(p,i){return seg(p,i*W+0.004,(i+1)*W-0.008);}
+function render(now){
+var intro=reduced?1:ease(clamp((now-introStart)/850,0,1)),p=curP;
+/* parallax pools */
+$("pool1").style.transform="rotate(-24deg) translateX("+(p*26)+"vmax)";
+$("pool2").style.transform="rotate(-24deg) translateX("+(18-p*34)+"vmax)";
+$("pool3").style.transform="rotate(-24deg) translateX("+(-8+p*20)+"vmax)";
+for(var i=0;i<N;i++)frame(scenes[i],i,p);
+/* splash internals */
+var t0=local(p,0),spread=(1-intro)+ease(seg(t0,.55,1))*1.2;
+var bt=$("beamTop"),bb=$("beamBot");
+bt.style.transformOrigin="50% 50%";bb.style.transformOrigin="50% 50%";
+bt.style.transform="translate("+(-spread*150)+"px,"+(-spread*62)+"px) rotate("+(-spread*4)+"deg)";
+bb.style.transform="translate("+(spread*150)+"px,"+(spread*62)+"px) rotate("+(spread*4)+"deg)";
+letters.forEach(function(L,j){var k=ease(clamp((intro-.35-j*.07)/.4,0,1));L.style.transform="translateY("+((1-k)*115)+"%)";});
+var tagIn=ease(clamp((intro-.4)/.32,0,1));
+$("splashTag").style.opacity=tagIn;$("splashCta").style.opacity=tagIn;
+$("scrollCue").style.opacity=tagIn*(1-seg(p,.008,.05));
+shards.forEach(function(sh,j){var d=(j%2?1:-1);sh.style.transform="rotate(-24deg) translate("+(d*t0*160)+"px,"+(-t0*70)+"px)";sh.style.opacity=.5*(1-t0)+.08;});
+/* say it */
+var t1=local(p,1),typeK=seg(t1,.08,.72),nC=Math.round(typeK*PROMPT.length);
+if(nC!==lastTyped){$("typedText").textContent=PROMPT.slice(0,nC);lastTyped=nC;}
+waveBars.forEach(function(b,j){var env=Math.sin(Math.PI*j/(waveBars.length-1));
+b.style.transform="scaleY("+(0.14+0.86*env*Math.abs(Math.sin(p*900+j*.62))*(0.3+0.7*typeK)).toFixed(3)+")";});
+/* approve */
+var t2=local(p,2);
+[["detect1",.06],["detect2",.2],["detect3",.34]].forEach(function(d){
+var k=ease(seg(t2,d[1],d[1]+.16)),el=$(d[0]);
+el.style.opacity=k;el.style.transform="scale("+(0.97+0.03*k)+")";});
+$("detectCount").textContent=t2<.2?"Reading windows…":t2<.38?"2 windows detected":"3 windows · plan ready";
+steps.forEach(function(st,j){st.classList.toggle("done",t2>.42+j*.14);});
+var ab=$("approveBtn");ab.classList.toggle("armed",t2>.78&&t2<.92);ab.classList.toggle("pressed",t2>=.92);
+/* ghost */
+var t3=local(p,3),pos=cursorAt(t3),ghost=$("ghost");
+ghost.style.left="calc("+pos[0]+"% - 4px)";ghost.style.top="calc("+pos[1]+"% - 2px)";
+var trail=$("trailLine");try{var len=trail.getTotalLength();trail.style.strokeDasharray=100;trail.style.strokeDashoffset=100*(1-t3);}catch(e){}
+var rip=0,ripPos=null;clicks.forEach(function(c){var d=Math.abs(t3-c);if(d<.03){rip=Math.max(rip,1-d/.03);ripPos=cursorAt(c);}});
+var ripple=$("ripple");
+if(ripPos){ripple.style.left=ripPos[0]+"%";ripple.style.top=ripPos[1]+"%";var rs=14+rip*56;
+ripple.style.width=rs+"px";ripple.style.height=rs+"px";ripple.style.opacity=(rip*.9).toFixed(2);}else ripple.style.opacity=0;
+var renamed=t3>.24;
+$("fileAName").textContent=renamed?"Invoice — Q3.pdf":"invoice (3).pdf";
+$("fileATag").textContent=renamed?"→ Documents/Invoices":"";
+$("fileA").classList.toggle("hot",t3>.1&&t3<.55);
+$("slideTitle").innerHTML=t3>.45?"Growth, in<br>three charts. ✓":"Growth, in<br>three charts.";
+$("btToggle").classList.toggle("on",t3>.73);$("nlToggle").classList.toggle("on",t3>.73);
+$("log2").textContent=t3>.24?"› renamed + filed invoice":t3>.1?"› renaming in Downloads…":"› working…";
+$("log3").textContent=t3>.9?"› done — 4 steps, 0 clicks from you":"";
+$("actProg").style.width=(t3*100)+"%";
+var cap=captions[0][1];captions.forEach(function(c){if(t3>=c[0])cap=c[1];});
+if(cap!==lastCap){$("actCaption").innerHTML=cap;lastCap=cap;}
+/* how */
+var t4=local(p,4),stage=Math.min(4,Math.floor(seg(t4,.05,.95)*5));
+nodes.forEach(function(nd,j){nd.classList.toggle("on",j<=stage);});
+$("pipeFill").style.width=(seg(t4,.05,.95)*88)+"%";
+if(stage!==lastHow){$("howDetail").innerHTML=howTexts[stage];lastHow=stage;}
+/* capabilities stagger */
+var t6=local(p,6);
+caps.forEach(function(c,j){var k=ease(seg(t6,j*.055,j*.055+.3));
+c.style.opacity=k;c.style.transform="translateY("+((1-k)*44)+"px) rotate("+((1-k)*(j%2?1.4:-1.4))+"deg)";});
+/* theme wave idle */
+var t7=local(p,7);
+themeBars.forEach(function(b,j){b.style.transform="scaleY("+(0.22+0.72*Math.abs(Math.sin(now/420+j*.55))*(0.4+0.6*seg(t7,0,.4))).toFixed(3)+")";});
+/* privacy flow dot */
+var t8=local(p,8),dot=$("flowDot");
+dot.style.left="calc("+((t8*2.4)%1*100)+"% - 5px)";dot.style.opacity=t8>.05?1:0;
+/* install stagger */
+var t9=local(p,9);
+installSteps.forEach(function(c,j){var k=ease(seg(t9,j*.13,j*.13+.34));
+c.style.opacity=k;c.style.transform="translateY("+((1-k)*48)+"px)";});
+/* finale beam breathe */
+var t10=local(p,10);
+$("finaleZ").style.transform="scale("+(0.92+0.08*ease(seg(t10,0,.5)))+") rotate("+(-2+2*ease(seg(t10,0,.5)))+"deg)";
+/* chapter + progress */
+var ch=clamp(Math.floor(p/W+0.22),0,N-1);
+if(ch!==lastChapter){lastChapter=ch;railBtns.forEach(function(b,j){b.classList.toggle("on",j===ch);});
+$("chapterTag").innerHTML="<b>"+chapters[ch][0]+"</b> — "+chapters[ch][1];}
+$("chapterTag").style.opacity=p>0.995?0:1;
+var doc=document.documentElement;
+$("progressLine").style.width=(window.scrollY/Math.max(1,doc.scrollHeight-window.innerHeight)*100)+"%";
+}
+function loop(now){var total=story.offsetHeight-window.innerHeight;
+targetP=clamp((window.scrollY-story.offsetTop)/Math.max(1,total),0,1);
+if(reduced)curP=targetP;else curP+=(targetP-curP)*0.085;
+if(Math.abs(targetP-curP)<0.00005)curP=targetP;
+render(now);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+/* try-a-prompt demos: real computer interfacing */
+var prompts=[
+{q:"Clean my Downloads and rename the invoices",
+title:"Downloads — File Explorer",files:["Invoice — Q3.pdf ✓","Photo — IMG_2041.png","Installer — setup.exe","Budget — Q3 numbers.xlsx"],
+steps:["Screenshot: Downloads, 14 files, 3 duplicates","Plan: rename by type + date, file PDFs → Documents/Invoices","Approve? → renaming, moving, trashing duplicates","Done — Downloads down to 4 files"],cursor:[26,30]},
+{q:"Build a 6-slide deck from this spreadsheet",
+title:"Q3-Review.pptx — PowerPoint",files:["Slide 1 — Growth, in three charts ✓","Slide 2 — Revenue by quarter ✓","Slide 3 — Costs & margin ✓","Slide 4 — Outlook…"],
+steps:["Screenshot: q3 numbers.xlsx open, range A1:F24","Plan: open PowerPoint, 6 slides from the table","Approve? → typing titles, pasting charts, formatting","Deck open for your edits — nothing sent anywhere"],cursor:[30,34]},
+{q:"Bluetooth on, volume 40%, snap notes left",
+title:"Settings + Notes",files:["Bluetooth — on ✓","Volume — 40% ✓","Notes — snapped left ✓","Browser — snapped right ✓"],
+steps:["Screenshot: Settings closed, Notes full-screen","Plan: open Settings → toggles → snap windows","Approve? → flipping, dragging, snapping","Workspace laid out. Mouse untouched"],cursor:[80,30],bt:true,vol:"40%"},
+{q:"Paste the address I copied earlier into this form",
+title:"Checkout form — Browser",files:["Name — filled ✓","Address — pasted from clipboard ✓","City — filled ✓","Payment — left for you"],
+steps:["Screenshot: checkout form, address field empty","Plan: search clipboard history → paste → tab through","Approve? → typing field by field, stops at payment","Filled. You review before anything is submitted"],cursor:[30,42]},
+{q:"What's tomorrow? Open the doc for my 9am",
+title:"Calendar + Documents",files:["9:00 — Standup · doc opened ✓","13:30 — Dentist","18:00 — Run","Evening — free"],
+steps:["Reading Google Calendar (read-only)","Plan: open standup notes doc, snap beside calendar","Approve? → opening, snapping, cursor parked","Ready for 9am — calendar untouched"],cursor:[30,30]}];
+var grid=$("promptGrid"),demoText=$("demoText"),trySteps=$("trySteps"),tryCursor=$("tryCursor");
+var timers=[];
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+prompts.forEach(function(item,idx){
+var b=document.createElement("button");b.type="button";b.className="prompt-chip";b.textContent="“"+item.q+"”";
+b.addEventListener("click",function(){
+grid.querySelectorAll(".prompt-chip").forEach(function(c){c.classList.remove("active");});b.classList.add("active");
+clearTimers();
+var fileEls=[].slice.call(document.querySelectorAll("[data-tf]"));
+$("tryWinTitle").textContent=item.title;
+$("tryBt").classList.toggle("on",!!item.bt);$("tryVol").textContent=item.vol||"72%";
+tryCursor.style.left=item.cursor[0]+"%";tryCursor.style.top=item.cursor[1]+"%";
+if(reduced){demoText.textContent=item.q;
+fileEls.forEach(function(f,j){f.textContent=item.files[j]||"";});
+trySteps.innerHTML=item.steps.map(function(s){return '<div class="done">'+s+"</div>";}).join("");return;}
+demoText.textContent="";trySteps.innerHTML='<div class="doing">Listening…</div>';
+var i=0;var iv=setInterval(function(){i++;demoText.textContent=item.q.slice(0,i);
+if(i>=item.q.length){clearInterval(iv);
+item.steps.forEach(function(s,j){timers.push(setTimeout(function(){
+trySteps.innerHTML=item.steps.map(function(x,k){
+return '<div class="'+(k<j?"done":k===j?"doing":"")+'">'+(k<=j?x:"")+"</div>";}).join("");
+if(fileEls[j])fileEls[j].textContent=item.files[j]||"";
+tryCursor.style.left=(item.cursor[0]+j*7)+"%";tryCursor.style.top=(item.cursor[1]+j*9)+"%";
+if(j===item.steps.length-1)timers.push(setTimeout(function(){
+trySteps.innerHTML=item.steps.map(function(x){return '<div class="done">'+x+"</div>";}).join("");},700));
+},650*(j+1)));});}},24);
+timers.push(iv);});
+grid.appendChild(b);
+if(idx===0)setTimeout(function(){if(!grid.querySelector(".active"))b.click();},600);});
+/* ROYGBIV */
+var themes=[["Crimson","#ad1120"],["Red","#e5322d"],["Orange","#f2762e"],["Yellow","#e8b93c"],["Green","#3fae5a"],["Blue","#3b7dd8"],["Indigo","#5a5fd6"],["Violet","#8b4fc4"]];
+var sw=$("swatches");
+themes.forEach(function(th,i){var b=document.createElement("button");b.type="button";
+b.className="swatch"+(i===0?" active":"");b.setAttribute("aria-label","Accent: "+th[0]);
+b.innerHTML='<i style="background:'+th[1]+'"></i>';
+b.addEventListener("click",function(){sw.querySelectorAll(".swatch").forEach(function(x){x.classList.remove("active");});
+b.classList.add("active");document.documentElement.style.setProperty("--accent",th[1]);
+$("themeName").textContent="Accent — "+th[0];});
+sw.appendChild(b);});
+/* FAQ */
+document.querySelectorAll(".faq-item").forEach(function(item){
+var q=item.querySelector(".faq-q"),a=item.querySelector(".faq-a");
+q.addEventListener("click",function(){var open=item.classList.contains("open");
+document.querySelectorAll(".faq-item.open").forEach(function(o){o.classList.remove("open");
+o.querySelector(".faq-a").style.maxHeight="0px";o.querySelector(".faq-q").setAttribute("aria-expanded","false");});
+if(!open){item.classList.add("open");a.style.maxHeight=a.scrollHeight+"px";q.setAttribute("aria-expanded","true");}});});
+/* copy */
+$("copyBtn").addEventListener("click",function(){var btn=$("copyBtn"),text=$("cloneCmd").textContent.trim();
+function done(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy";},1800);}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,fallback);else fallback();
+function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");done();}catch(e){btn.textContent="Select & copy";}document.body.removeChild(ta);}});
+})();
+</script></body></html>
