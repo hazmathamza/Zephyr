@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-accent="red">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    />
+    <title>Zephyr Settings</title>
+    <link rel="stylesheet" href="prefs.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <img src="../assets/zephyr.svg" alt="" />
+        <div><b>Zephyr</b><small>Settings</small></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="foot">VERSION 0.1.0</div>
+    </aside>
+    <main>
+      <header>
+        <h1 id="title">General</h1>
+        <button id="close" aria-label="Close">✕</button>
+      </header>
+      <section id="page"></section>
+    </main>
+    <script src="prefs.js"></script>
+  </body>
+</html>
