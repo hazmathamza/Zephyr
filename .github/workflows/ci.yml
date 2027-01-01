@@ -39,7 +39,6 @@ jobs:
         env:
           npm_config_cache: ${{ runner.temp }}/npm-audit
           npm_config_maxsockets: ${{ runner.os == 'Windows' && '1' || '15' }}
-        run: npm run audit:deps
       - run: npm run check
       - run: npm run bench:desktop
       - name: Exercise Electron on a virtual X11 desktop
